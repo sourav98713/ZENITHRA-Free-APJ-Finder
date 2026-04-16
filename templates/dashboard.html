@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>ZENITHRA</h2>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="dashboard-container">
+
+    <h1>Dashboard</h1>
+
+    <div class="section">
+        <h2>Book APJ</h2>
+        <form method="POST">
+            <select name="room_id">
+            {% for r in rooms %}
+                <option value="{{ r[0] }}">{{ r[1] }}</option>
+            {% endfor %}
+            </select>
+
+            <input type="time" name="start">
+            <input type="time" name="end">
+            <input name="subject" placeholder="Subject">
+
+            <button>Book</button>
+        </form>
+
+        <p>{{ msg }}</p>
+    </div>
+
+    {% if role == "admin" %}
+    <div class="section">
+        <h2>Add CR</h2>
+        <form method="POST" action="/add_user">
+            <input name="username" placeholder="Username">
+            <input name="password" placeholder="Password">
+            <button>Add</button>
+        </form>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
